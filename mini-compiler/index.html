@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Compiler</title>
+<link rel="stylesheet" href="src/view/style.css">
+</head>
+<body class="light-mode">
+<div class="container">
+
+<!-- Theme Toggle and View Control -->
+<div class="top-controls">
+<div class="view-control">
+<button class="view-control-btn active" data-layout="left" title="File Left">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+<rect x="2" y="2" width="10" height="20" rx="1"/>
+<rect x="14" y="2" width="8" height="6" rx="1"/>
+<rect x="14" y="9" width="8" height="6" rx="1"/>
+<rect x="14" y="16" width="8" height="6" rx="1"/>
+</svg>
+</button>
+<button class="view-control-btn" data-layout="top" title="File Top">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+<rect x="2" y="2" width="20" height="10" rx="1"/>
+<rect x="2" y="14" width="6" height="8" rx="1"/>
+<rect x="9" y="14" width="6" height="8" rx="1"/>
+<rect x="16" y="14" width="6" height="8" rx="1"/>
+</svg>
+</button>
+<button class="view-control-btn" data-layout="right" title="File Right">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+<rect x="2" y="2" width="8" height="6" rx="1"/>
+<rect x="2" y="9" width="8" height="6" rx="1"/>
+<rect x="2" y="16" width="8" height="6" rx="1"/>
+<rect x="12" y="2" width="10" height="20" rx="1"/>
+</svg>
+</button>
+</div>
+<button id="themeBtn" class="theme-btn" aria-label="Toggle theme">
+<svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<circle cx="12" cy="12" r="5"/>
+<line x1="12" y1="1" x2="12" y2="3"/>
+<line x1="12" y1="21" x2="12" y2="23"/>
+<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+<line x1="1" y1="12" x2="3" y2="12"/>
+<line x1="21" y1="12" x2="23" y2="12"/>
+<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+</svg>
+<svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+</svg>
+</button>
+</div>
+
+<!-- Header -->
+<header class="header">
+<div class="header-content">
+<img src="src/assets/logo.png" class="logo">
+</div>
+</header>
+
+<!-- Main Content Area -->
+<div class="main-content">
+<!-- Sidebar with buttons -->
+<aside class="sidebar" id="sidebar">
+<button class="btn btn-primary" id="openFileBtn">
+Open File
+</button>
+<button class="btn" id="lexicalBtn" disabled>
+Lexical Analysis
+</button>
+<button class="btn" id="syntaxBtn" disabled>
+Syntax Analysis
+</button>
+<button class="btn" id="semanticBtn" disabled>
+Semantic Analysis
+</button>
+<button class="btn btn-danger" id="clearBtn" disabled>
+Clear
+</button>
+</aside>
+
+<!-- Content Panels -->
+<div class="content-area" id="contentArea">
+<!-- File Input (hidden) -->
+<input type="file" id="fileInput" accept=".java,.txt" hidden>
+
+<!-- Panel: Opened File -->
+<div class="panel panel-file" id="filePanel">
+<div class="panel-header" data-panel="file">
+<h3>Opened File</h3>
+</div>
+<div class="panel-body">
+<div class="file-info" id="fileInfo">
+<p class="placeholder">No file selected</p>
+</div>
+<div class="file-content" id="fileContent"></div>
+</div>
+</div>
+
+<!-- Panel: Lexical Analysis Result -->
+<div class="panel panel-result" id="lexicalPanel">
+<div class="panel-header" data-panel="lexical">
+<h3>Lexical Analysis Result</h3>
+</div>
+<div class="panel-body">
+<div class="result-content" id="lexicalResult">
+<p class="placeholder">Awaiting analysis...</p>
+</div>
+</div>
+</div>
+
+<!-- Panel: Syntax Analysis Result -->
+<div class="panel panel-result" id="syntaxPanel">
+<div class="panel-header" data-panel="syntax">
+<h3>Syntax Analysis Result</h3>
+</div>
+<div class="panel-body">
+<div class="result-content" id="syntaxResult">
+<p class="placeholder">Awaiting analysis...</p>
+</div>
+</div>
+</div>
+
+<!-- Panel: Semantic Analysis Result -->
+<div class="panel panel-result" id="semanticPanel">
+<div class="panel-header" data-panel="semantic">
+<h3>Semantic Analysis Result</h3>
+</div>
+<div class="panel-body">
+<div class="result-content" id="semanticResult">
+<p class="placeholder">Awaiting analysis...</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+<div class="cute-loader">
+<div class="loader-container">
+<div class="code-symbol">&lt;</div>
+<div class="loader-dots">
+<span></span>
+<span></span>
+<span></span>
+</div>
+<div class="code-symbol">/&gt;</div>
+</div>
+<p class="loading-text" id="loadingText">Processing...</p>
+</div>
+</div>
+</div>
+
+<script type="module" src="src/controller/app.js"></script>
+</body>
+</html>
